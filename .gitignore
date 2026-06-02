@@ -2,6 +2,8 @@
 target/
 build/
 .gradle/
+bin/
+out/
 
 # IDE / workspace files
 .metadata/
@@ -11,6 +13,10 @@ Servers/
 .classpath
 .project
 .factorypath
+*.iml
+*.iws
+*.ipr
+.vscode/
 
 # Runtime uploads and logs
 uploads/

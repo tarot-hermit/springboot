@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "mybatis-3-mapper.dtd">
+<mapper namespace="com.spring.demo2.dao.UserDao">
+
+	<select id="getUserList" resultType="com.spring.demo2.vo.UserVO">
+		select *
+		from user
+		order by idx desc
+	</select>
+
+	<insert id="setUserInput" parameterType="com.spring.demo2.vo.UserVO">
+		insert into user values (default, #{mid}, #{pwd}, #{name}, #{age}, #{gender}, #{address})
+	</insert>
+
+	<select id="getUserSearch" resultType="com.spring.demo2.vo.UserVO">
+		select *
+		from user
+		where mid = #{mid}
+	</select>
+
+	<update id="setUserUpdate" parameterType="com.spring.demo2.vo.UserVO">
+		update user
+		set pwd = #{pwd},
+			name = #{name},
+			age = #{age},
+			gender = #{gender},
+			address = #{address}
+		where mid = #{mid}
+	</update>
+
+	<delete id="setUserDelete">
+		delete from user
+		where mid = #{mid}
+	</delete>
+
+</mapper>
