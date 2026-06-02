@@ -1,0 +1,21 @@
+# Build outputs
+target/
+build/
+.gradle/
+
+# IDE / workspace files
+.metadata/
+Servers/
+.idea/
+.settings/
+.classpath
+.project
+.factorypath
+
+# Runtime uploads and logs
+uploads/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
