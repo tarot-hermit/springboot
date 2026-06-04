@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>학생 목록</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2 class="mb-4">학생 정보</h2>
+
+  <div class="mb-4">
+    <p>이름 : <span th:text="${name}">홍길동</span></p>
+    <p>
+      구분 :
+      <span th:if="${age >= 20}">성인</span>
+      <span th:unless="${age >= 20}">미성년자</span>
+    </p>
+    <p>
+      부서 :
+      <span th:switch="${deptCode}">
+        <span th:case="i">인사부</span>
+        <span th:case="j">자재부</span>
+        <span th:case="s">생산부</span>
+        <span th:case="c">총무부</span>
+        <span th:case="*">미정</span>
+      </span>
+    </p>
+  </div>
+
+  <table class="table table-bordered table-hover text-center align-middle">
+    <thead class="table-secondary">
+    <tr>
+      <th>번호</th>
+      <th>이름</th>
+      <th>나이</th>
+      <th>구분</th>
+      <th>부서명</th>
+      <th>상세보기</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student, status : ${students}">
+      <td th:text="${status.count}">1</td>
+      <td th:text="${student.name}">홍길동</td>
+      <td th:text="${student.age}">25</td>
+      <td>
+        <span th:if="${student.age >= 20}">성인</span>
+        <span th:unless="${student.age >= 20}">미성년자</span>
+      </td>
+      <td th:switch="${student.deptCode}">
+        <span th:case="i">인사부</span>
+        <span th:case="j">자재부</span>
+        <span th:case="s">생산부</span>
+        <span th:case="c">총무부</span>
+        <span th:case="*">미정</span>
+      </td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary"
+           th:href="@{/student/detail(name=${student.name}, age=${student.age})}">상세보기</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+<p><br/></p>
+</body>
+</html>

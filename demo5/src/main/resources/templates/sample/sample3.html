@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>sample3.html</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+  <script>
+    'use strict';
+  </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2>이곳은 sample3.html 입니다.</h2>
+  <hr/>
+  <div>
+    서버에서 넘어온 값 : <span th:text="${flag}">연습장</span>
+  </div>
+  <hr/>
+  <div>
+    <a th:href="@{/}" class="btn btn-success">홈으로</a>
+  </div>
+  <hr/>
+  <div>
+    <th:block th:if="${flag}">
+      <a href="/sample/sample1">sample1</a> |
+    </th:block>
+    <th:block th:if="!${flag}">
+      <a href="/sample/sample2">sample2</a> |
+    </th:block>
+  </div>
+  <hr/>
+  <div>
+    <div>인사과:i, 자재과:j, 생산과:s, 총무과:c</div>
+    <th:block th:switch="${buseo}">
+      <div th:case="i" th:text="인사과"></div>
+      <div th:case="j" th:text="자재과"></div>
+      <div th:case="s" th:text="생산과"></div>
+      <div th:case="c" th:text="총무과"></div>
+      <div th:case="*" th:text="'기타'"></div>
+    </th:block>
+  </div>
+</div>
+<p><br/></p>
+</body>
+</html>

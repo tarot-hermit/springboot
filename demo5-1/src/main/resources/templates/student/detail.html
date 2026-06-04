@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>학생 상세보기</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2 class="mb-4">학생 상세보기</h2>
+
+  <table class="table table-bordered w-50">
+    <tr>
+      <th class="table-secondary text-center">이름</th>
+      <td th:text="${name}">홍길동</td>
+    </tr>
+    <tr>
+      <th class="table-secondary text-center">나이</th>
+      <td th:text="${age}">25</td>
+    </tr>
+  </table>
+
+  <a class="btn btn-secondary" th:href="@{/student/list}">돌아가기</a>
+</div>
+<p><br/></p>
+</body>
+</html>

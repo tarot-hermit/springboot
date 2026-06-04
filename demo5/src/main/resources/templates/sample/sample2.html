@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>sample2.html</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+  <script>
+    'use strict';
+  </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2>이곳은 sample2.html 입니다.</h2>
+  <hr/>
+  <div>
+    성명 : <span th:text="${name}"></span><br/>
+    나이 : <span th:text="${age}"></span><br/>
+  </div>
+  <hr/>
+  <div>
+    <a href="/">홈으로1</a> |
+    <a href="../index.html">홈으로2</a> |
+    <a th:href="@{/}">홈으로3</a> |
+    <a th:href="@{/sample/sample1}">sample1</a>
+  </div>
+  <hr/>
+  <div>
+    <a href="/sample/sample2?name=홍길동">sample2-1</a> |
+    <a th:href="@{/sample/sample2(name=김말숙)}">sample2-2</a> |
+    <a th:href="@{/sample/sample2_2(name=김말숙,age=25)}">sample2-3</a> |
+  </div>
+</div>
+<p><br/></p>
+</body>
+</html>
