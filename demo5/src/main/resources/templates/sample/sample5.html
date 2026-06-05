@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>sample5.html</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+  <script>
+    'use strict';
+  </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2>지역변수 선언(th:with)</h2>
+  <hr/>
+  <div th:with="name='홍길동'">
+    1.지역변수명 name : <span th:text="${name}"></span>
+  </div>
+  <div>
+    2.지역변수명 name : <span th:text="${name}"></span>
+  </div>
+</div>
+<h4>관계형 연산자(&gt; gt , &lt; lt , &gt;= ge , &lt;= le , != ne , == eq)</h4>
+<div>
+10 &gt; 20 : <span th:text="${10 > 20}"></span> | <span th:text="${10 gt 20}"></span>
+<br/>
+10 &lt; 20 : <span th:text="${10 < 20}"></span> | <span th:text="${10 lt 20}"></span>
+</div>
+  <hr/>
+  <h4>논리 연산자</h4>
+   ! not , && and , || or
+<br>
+
+  (100 != 200 ) && (100 != 300) <span th:text="${(100 != 200 ) && (100 != 300)}"></span>
+<hr/>
+<h4>객체(vos) 접근</h4>
+  <div>
+    <h5>단일 객체</h5>
+    성명 : <span th:text="${vo.name}"></span> /
+    나이 : <span th:text="${vo.age}"></span> /
+    성별 : <span th:text="${vo.gender}"></span> /
+    주소 : <span th:text="${vo.address}"></span>
+    <hr/>
+    <h5>리스트 객체</h5>
+    <table class="table table-bordered table-hover text-center">
+      <tr class="table-secondary">
+        <th>번호</th>
+        <th>성명</th>
+        <th>나이</th>
+        <th>성별</th>
+        <th>주소</th>
+      </tr>
+      <tr th:each="vo, stat : ${vos}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${vo.name}"></td>
+        <td th:text="${vo.age}"></td>
+        <td th:text="${vo.gender}"></td>
+        <td th:text="${vo.address}"></td>
+      </tr>
+    </table>
+  </div>
+<hr/>
+<h4>Map 객체 접근</h4>
+  <div>
+    성명 : <span th:text="${map.name}"></span> /
+    나이 : <span th:text="${map.age}"></span> /
+    성별 : <span th:text="${map.gender}"></span> /
+    주소 : <span th:text="${map.address}"></span>
+    <br/>
+    Map 안의 UserDto :
+    <span th:text="${map.user.name}"></span> /
+    <span th:text="${map.user.age}"></span> /
+    <span th:text="${map.user.gender}"></span> /
+    <span th:text="${map.user.address}"></span>
+  </div>
+<hr/>
+<h4>Map 안의 UserDto 접근</h4>
+  <div>
+    <span th:text="${userMap['user1'].name}"></span> |
+    <span th:text="${userMap['user1'].age}"></span> |
+    [[${userMap['user1'].address}]]
+    <br/>
+    <span th:text="${userMap['user2'].name}"></span> |
+    <span th:text="${userMap['user2'].age}"></span> |
+    [[${userMap['user2'].address}]]
+    <br/>
+    <span th:text="${userMap['user3'].name}"></span> |
+    <span th:text="${userMap['user3'].age}"></span> |
+    [[${userMap['user3'].address}]]
+    <br/>
+    <span th:text="${userMap.user3.getName()}"></span> |
+    <span th:text="${userMap.user3.getAge()}"></span>  |
+    [[${userMap['user3'].address}]]
+  </div>
+
+<p><br/></p>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+  <script>
+    'use strict';
+  </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2>조건식(Null처리)</h2>
+  (10 % 2 == 0 ? 짝수 : 홀수) ==> <span th:text="${10 % 2 == 0 ? '짝수' : '홀수'}"></span>
+  <hr/>
+  <h2>반복문과 지역변수</h2>
+  <th:block th:each="num : ${#numbers.sequence(1,10)}">
+    <th:block th:with="tot=${num * (num + 1) / 2}">
+      <div th:text="|1~${num}까지의 합은? ${tot}|"></div>
+    </th:block>
+  </th:block>
+</div>
+<hr/>
+<h4>합계/평균</h4>
+#aggregates유틸리티  sum() / avg() <br/>
+<div th:text="|유저나이의 총 합계 : ${#aggregates.sum(vos.![age])}|">
+  유저 나이의 총 합계
+</div>
+<div th:text="|유저나이의 총 평균 : ${#aggregates.avg(vos.![age])}|">
+  유저 나이의 총 평균
+</div>
+<div th:text="|전체 유저수 : ${#lists.size(vos)}|"></div>
+<th:block th:if="${vos != null and #lists.size(vos) > 0}">
+  <table class="table table-bordered text-center">
+    <tr class="table-secondary">
+      <th>성명</th>
+      <th>나이</th>
+    </tr>
+    <tr th:each="vo : ${vos}">
+      <td th:text="${vo.name}"></td>
+      <td th:text="${vo.age}"></td>
+    </tr>
+  </table>
+</th:block>
+<hr/>
+<h2>User객체 체크</h2>
+<div>index, count , first , last , odd , even </div>
+<table class="table table-bordered text-center">
+  <tr class="table-secondary">
+    <th>index</th>
+    <th>count</th>
+    <th>first</th>
+    <th>last</th>
+    <th>odd</th>
+    <th>even</th>
+    <th>성명</th>
+    <th>나이</th>
+  </tr>
+  <tr th:each="vo, stat : ${vos}">
+    <td th:text="${stat.index}"></td>
+    <td th:text="${stat.count}"></td>
+    <td th:text="${stat.first}"></td>
+    <td th:text="${stat.last}"></td>
+    <td th:text="${stat.odd}"></td>
+    <td th:text="${stat.even}"></td>
+    <td th:text="${vo.name}"></td>
+    <td th:text="${vo.age}"></td>
+  </tr>
+
+</table>
+<table class="table table-bordered text-center">
+  <tr class="table-secondary">
+    <th>구분</th>
+    <th>성명</th>
+    <th>나이</th>
+  </tr>
+  <tr th:each="vo, stat : ${vos}"
+      th:if="${stat.first or stat.last}">
+    <td th:text="${stat.first ? '첫번째' : '마지막'}"></td>
+    <td th:text="${vo.name}"></td>
+    <td th:text="${vo.age}"></td>
+  </tr>
+</table>
+<p><br/></p>
+</body>
+</html>

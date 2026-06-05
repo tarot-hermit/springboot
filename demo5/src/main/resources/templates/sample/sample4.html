@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>sample4.html</title>
+  <th:block th:insert="~{include/bs5}"></th:block>
+  <script>
+    'use strict';
+  </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+  <h2>이곳은 sample4.html입니다.</h2>
+  <hr/>
+  <a th:href="@{/}" class="btn btn-success btn-sm">Home</a>
+  <hr/>
+  <form name="myform" method="get">
+    <h4>회원정보등록</h4>
+    <table class="table table-bordered">
+      <tr>
+        <th>성명</th>
+        <td><input type="text" name="name" id="name" th:value="${dto.name}" class="form-control"/></td>
+      </tr>
+      <tr>
+        <th>나이</th>
+        <td><input type="number" name="age" id="age" th:value="${dto.age}" class="form-control"/></td>
+      </tr>
+      <tr>
+        <th>성별</th>
+        <td>
+          <input type="radio" name="gender" id="gender1" value="남자" th:checked="${dto.gender == '남자' || dto.gender == null}"/>남자
+          <input type="radio" name="gender" id="gender2" value="여자" th:checked="${dto.gender == '여자'}"/>여자
+        </td>
+      </tr>
+      <tr>
+        <th>주소</th>
+        <td><input type="text" name="address" id="address" th:value="${dto.address}" class="form-control"/></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="text-center">
+          <input type="submit" value="전송" class="btn btn-primary"/>
+          <input type="reset" value="취소" class="btn btn-warning"/>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+<p><br/></p>
+</body>
+</html>

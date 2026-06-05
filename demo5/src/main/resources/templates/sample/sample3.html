@@ -26,7 +26,8 @@
       <a href="/sample/sample1">sample1</a> |
     </th:block>
     <th:block th:if="!${flag}">
-      <a href="/sample/sample2">sample2</a> |
+      <a href="/sample/sample2?name=홍길자&age=23">sample2-1</a> |
+      <a th:href="@{/sample/sample2(name='김말자',age=23)}">sample2-2</a> |
     </th:block>
   </div>
   <hr/>
@@ -37,7 +38,7 @@
       <div th:case="j" th:text="자재과"></div>
       <div th:case="s" th:text="생산과"></div>
       <div th:case="c" th:text="총무과"></div>
-      <div th:case="*" th:text="'기타'"></div>
+      <div th:case="*" th:text="없는부서"></div>
     </th:block>
   </div>
 </div>
